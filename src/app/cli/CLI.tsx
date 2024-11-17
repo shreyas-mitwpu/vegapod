@@ -14,7 +14,13 @@ const CLI: React.FC = () => {
             </div>
             <div className="p-4 font-mono text-sm">
                 {lines.map((line, index) => (
-                    <div key={index}><span className='text-muted-foreground'>[{formatISO(line.tt, { representation: 'time' })}] </span>  {line.text}</div>
+                    <div key={index}>
+                        <span className='text-muted-foreground'>
+                            [{formatISO(line.tt, { representation: 'time' })}]
+                        </span>  
+                        <span className={line.type == 'error' ? 'text-red-500' : ''}> {line.text}</span>
+                        
+                    </div>
                 ))}
             </div>
         </div>

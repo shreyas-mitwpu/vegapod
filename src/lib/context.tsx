@@ -1,4 +1,4 @@
-import { createContext, useState, ReactNode, Dispatch, SetStateAction, useEffect } from "react";
+import { createContext, useState, ReactNode, Dispatch, SetStateAction } from "react";
 import { BatteryWarning, Thermometer, Wind, Zap } from "lucide-react";
 
 // Define the types for the context values

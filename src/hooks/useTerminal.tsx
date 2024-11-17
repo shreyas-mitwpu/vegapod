@@ -8,7 +8,7 @@ type UseTerminalReturn = {
 
 const useTerminal = (): UseTerminalReturn => {
   const [lines, setLines] = useState(
-    localStorage.getItem('terminal') ? JSON.parse(localStorage.getItem('terminal')!) : [{text:"Hello! World", type:"log", tt: new Date().getTime()}]
+    localStorage.getItem('terminal') ? JSON.parse(localStorage.getItem('terminal')!) : [{text:"Hello from Vegapod Ground Station", type:"log", tt: new Date().getTime()}]
   );
 
   const printLine = (newLine: string, type?: string) => {
@@ -19,8 +19,8 @@ const useTerminal = (): UseTerminalReturn => {
   };
 
   const clear = () => {
-    setLines([{text:"Hello! World", type:"log", tt: new Date().getTime()}]);
-    localStorage.setItem('terminal', JSON.stringify([{text:"Hello! World", type:"log", tt: new Date().getTime()}]));
+    setLines([{text:"Hello from Vegapod Ground Station", type:"log", tt: new Date().getTime()}]);
+    localStorage.setItem('terminal', JSON.stringify([{text:"Hello from Vegapod Ground Station", type:"log", tt: new Date().getTime()}]));
   };
 
   // Sync lines with localStorage "terminal" item if it changes

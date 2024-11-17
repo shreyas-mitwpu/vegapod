@@ -12,40 +12,63 @@ interface UseWebSocketReturn {
 
 const useWebSocket = (): UseWebSocketReturn => {
   const { printLine } = useTerminal();
-  const { setRawData, setCurrentData, setIsConnected, ws,setWs } = useContext(DataContext);
+  const { setRawData, setCurrentData, setIsConnected, ws, setWs } =
+    useContext(DataContext);
   const [isPaused, setIsPaused] = useState(false);
-  const [transmitInterval, setTransmitInterval] = useState<NodeJS.Timeout | null>(null);
+  const [transmitInterval, setTransmitInterval] =
+    useState<NodeJS.Timeout | null>(null);
 
   // Connect to the WebSocket server
   const connect = useCallback(() => {
     console.log("Connecting to WebSocket server...");
-    // console.log(ws);
-    if(ws) return;
+    printLine("Connecting to WebSocket server...");
+  
+    if (ws) return;
 
-    const newWs = new WebSocket("ws://172.20.10.2/ws");
+    const newWs = new WebSocket("ws://localhost:8080/ws");
     setWs(newWs);
     newWs.onopen = () => {
       console.log("WebSocket connection opened");
       printLine("WebSocket connection opened");
       setIsConnected(true);
+
+     // Start transmitting data every second (or your desired frequency)
+     var previousData : string | null = null; // Store the previous value for comparison
+
+     const interval = setInterval(() => {
+         const currentData = localStorage.getItem("controlData");
+         
+         // Send data only if it's different from the previous value
+         if (currentData !== previousData) {
+             newWs.send(currentData || '0');
+             previousData = currentData; // Update the previous value
+         }
+     }, 10);
+     
+     setTransmitInterval(interval);
+
     };
 
     newWs.onmessage = (event: any) => {
       if (!isPaused) {
         try {
           let replaced = event.data?.replace(/'/g, '"');
-          const data = JSON.parse(replaced);
+          // const data = JSON.parse(replaced);
+          const data = replaced;
+
           setRawData((prevData) => [...prevData, data]);
           setCurrentData(data);
-          console.log(data);
+          // console.log(data);
         } catch (error) {
           console.error("Error parsing WebSocket data:", error);
+          printLine("Error parsing WebSocket data");
         }
       }
     };
 
     newWs.onclose = (e: any) => {
       console.log("WebSocket connection closed", e);
+      printLine("WebSocket connection closed...");
       setIsConnected(false);
 
       if (transmitInterval) {
