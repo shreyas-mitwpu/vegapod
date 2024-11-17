@@ -6,16 +6,16 @@ import { useState, useContext } from "react";
 
 const SetIP = () => {
   const { appSetting, setAppSetting } = useContext(DataContext);
-  const [newIP, setNewIP] = useState("");
+  const [newIP, setNewIP] = useState(appSetting.podIP);
   
   return (
     <div className=" space-y-4">
-      <label className="my-2 text-lg">Set IP address</label>
+      
       <Input
         type="url"
         className="my-2"
         placeholder="XXX.XX.XX.xx"
-        defaultValue={appSetting.podIP}
+        defaultValue={newIP}
         onChange={(e) => {
           setNewIP(e.target.value);
         }}
@@ -25,7 +25,9 @@ const SetIP = () => {
           <Button
             onClick={() => {
               setAppSetting((prev) => ({ ...prev, podIP: newIP }));
+              console.log(appSetting);
             }}
+            
           >
             Confirm
           </Button>

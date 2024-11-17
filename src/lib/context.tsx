@@ -96,7 +96,7 @@ export const DataProvider = ({ children }: DataProviderProps) => {
   });
 
   const [appSetting, setAppSetting] = useState<AppSettingProps>({
-    podIP: "172.20.10.2",
+    podIP: "localhost:8080",
   });
 
 

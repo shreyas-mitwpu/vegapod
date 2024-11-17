@@ -12,7 +12,7 @@ interface UseWebSocketReturn {
 
 const useWebSocket = (): UseWebSocketReturn => {
   const { printLine } = useTerminal();
-  const { setRawData, setCurrentData, setIsConnected, ws, setWs } =
+  const { setRawData, setCurrentData, setIsConnected, ws, setWs, appSetting } =
     useContext(DataContext);
   const [isPaused, setIsPaused] = useState(false);
   const [transmitInterval, setTransmitInterval] =
@@ -25,7 +25,7 @@ const useWebSocket = (): UseWebSocketReturn => {
   
     if (ws) return;
 
-    const newWs = new WebSocket("ws://localhost:8080/ws");
+    const newWs = new WebSocket(`ws://${appSetting.podIP}/ws`);
     setWs(newWs);
     newWs.onopen = () => {
       console.log("WebSocket connection opened");

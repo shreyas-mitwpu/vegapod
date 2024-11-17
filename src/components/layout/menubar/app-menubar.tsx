@@ -3,7 +3,7 @@ import { Menubar, MenubarContent, MenubarItem, MenubarMenu, MenubarSeparator, Me
 import { ThemeSwitch } from "./View/theme"
 import { SidebarToggle } from "./View/sidebar"
 import { SwitchProfile } from "./Profiles/SwitchProfile"
-import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog"
+import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 import SetIP from '@/app/modals/SetIP'
 
 export default function AppMenubar() {
@@ -98,6 +98,7 @@ export default function AppMenubar() {
               </MenubarItem>
             </DialogTrigger>
             <DialogContent>
+              <DialogTitle>IP Setting</DialogTitle>
               <SetIP />
             </DialogContent>
           </Dialog>
