@@ -38,10 +38,16 @@ interface DataContextType {
   setHeaderErrors: Dispatch<SetStateAction<HeaderErrors>>;
   profile: string;
   setProfile: Dispatch<SetStateAction<string>>;
+  appSetting: AppSettingProps;
+  setAppSetting: Dispatch<SetStateAction<AppSettingProps>>;
 }
 
 interface DataProviderProps {
   children: ReactNode;
+}
+
+interface AppSettingProps{
+  podIP: string;
 }
 
 // Create the context with default values
@@ -89,6 +95,11 @@ export const DataProvider = ({ children }: DataProviderProps) => {
     },
   });
 
+  const [appSetting, setAppSetting] = useState<AppSettingProps>({
+    podIP: "172.20.10.2",
+  });
+
+
   return (
     <DataContext.Provider
       value={{
@@ -106,6 +117,8 @@ export const DataProvider = ({ children }: DataProviderProps) => {
         setHeaderErrors,
         profile,
         setProfile,
+        appSetting, 
+        setAppSetting
       }}
     >
       {children}
