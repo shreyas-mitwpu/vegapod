@@ -49,7 +49,11 @@ export function MyChart({ dataTypes }: MyChartProps) {
                 <ChartTooltip content={<ChartTooltipContent />} />
                 {
                     dataTypes?.map((dataType) => (
+                        <>
                         <Line key={dataType} dataKey={dataType} fill="var(--color-desktop)" dot={false} activeDot={{ stroke: "var(--color-desktop)" }} strokeWidth={2} />
+                        <Line key={dataType} dataKey={dataType} fill="var(--color-desktop)" dot={false} activeDot={{ stroke: "var(--color-desktop)" }} strokeWidth={2} />
+                        </>
+
                     ))
                 }
             </LineChart>
