@@ -5,7 +5,7 @@ const General = () => {
   return (
     <div >
 
-      <MyChart dataTypes={["desktop", "mobile"]} />
+      {/* <MyChart dataTypes={["desktop", "mobile"]} /> */}
       <MyTable/>
 
 

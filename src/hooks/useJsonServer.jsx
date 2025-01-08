@@ -72,6 +72,49 @@ const useJSONServer = (baseURL = "http://localhost:3000") => {
     [baseURL]
   );
 
+  const addRun = useCallback(
+    async (newRun) => {
+      setLoading(true);
+      setError(null);
+      try {
+        const response = await axios.post(`${baseURL}/runs`, newRun);
+        return response.data;
+      } catch (err) {
+        setError(err.message || "Failed to add run");
+        throw err;
+      } finally {
+        setLoading(false);
+      }
+    },
+    [baseURL]
+  );
+  const getAllRuns = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const response = await axios.get(`${baseURL}/runs`);
+      return response.data;
+    } catch (err) {
+      setError(err.message || "Failed to fetch runs");
+      throw err;
+    } finally {
+      setLoading(false);
+    }
+  }, [baseURL]);
+  const getRunById = useCallback(async (id) => {
+    setLoading(true);
+    setError(null);
+    try {
+      const response = await axios.get(`${baseURL}/runs:${id}`);
+      return response.data;
+    } catch (err) {
+      setError(err.message || "Failed to fetch run");
+      throw err;
+    } finally {
+      setLoading(false);
+    }
+  }, [baseURL]);
+
   return {
     fetchRawData,
     addRawData,
@@ -79,6 +122,9 @@ const useJSONServer = (baseURL = "http://localhost:3000") => {
     addError,
     loading,
     error,
+    addRun,
+    getAllRuns,
+    getRunById
   };
 };
 

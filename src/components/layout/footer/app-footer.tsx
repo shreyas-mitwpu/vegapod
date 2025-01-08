@@ -24,7 +24,7 @@ const AppFooter = () => {
             <div>
                 <Tooltip>
                     <TooltipTrigger asChild>
-                        <Button size='icon' variant={'secondary'}>
+                        <Button size='icon' variant={'secondary'} onClick={() => window.location.reload()}>
                             <ReloadIcon />
                         </Button>
                     </TooltipTrigger>

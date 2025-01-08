@@ -53,13 +53,15 @@ const useWebSocket = (): UseWebSocketReturn => {
       if (!isPaused) {
         try {
           let replaced = event.data?.replace(/'/g, '"');
-          // const data = JSON.parse(replaced);
-          const data = replaced;
+          
+          const data = JSON.parse(replaced);
+          data.tt = Date.now().toString();
+          data.runId = localStorage.getItem("runId");
 
           setRawData((prevData) => [...prevData, data]);
           setCurrentData(data);
           addRawData(data);
-          console.log(data);
+
         } catch (error) {
           console.error("Error parsing WebSocket data:", error);
           printLine("Error parsing WebSocket data");
