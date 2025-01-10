@@ -16,11 +16,12 @@ import { format } from "date-fns"
 import { useEffect, useState } from "react"
 
 export function RunConfig() {
-    const [activeRun, setActiveRun] = useState({ name: '' });
+    const [activeRun, setActiveRun] = useState({ name: '', id: '' });
     const { getAllRuns, addRun } = useJSONServer();
     const [allRuns, setAllRuns] = useState([]);
     const [newRun, setNewRun] = useState({
         name: '',
+        id: ''
     });
     useEffect(() => {
         const fetchRuns = async () => {
@@ -44,6 +45,7 @@ export function RunConfig() {
         });
         setActiveRun(response);
         localStorage.setItem('runId', response.id);
+        localStorage.setItem('runName', response.name);
         const response2 = await getAllRuns();
         setAllRuns(response2);
     }
@@ -57,7 +59,7 @@ export function RunConfig() {
     return (
         <Dialog>
             <DialogTrigger asChild>
-                <Button variant="secondary">Run Config</Button>
+                <Button variant="secondary" className="items-center">Run Config  </Button>
             </DialogTrigger>
             <DialogContent className="">
 
@@ -93,6 +95,7 @@ export function RunConfig() {
                             onClick={() => {
                                 setActiveRun(run);
                                 localStorage.setItem('runId', run.id);
+                                localStorage.setItem('runName', run.name);
                             }}>
                             <span className="w-10">{index + 1}</span>
                             <span className="flex-grow">{run.name}</span>

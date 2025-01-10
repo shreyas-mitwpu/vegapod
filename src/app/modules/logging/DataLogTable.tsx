@@ -26,13 +26,12 @@ function DataLogTable({ runId }: { runId: string }) {
   }, [runId])
   return (
     <div>
-      <div className="ml-auto w-fit">
+      <div className=" w-fit">
         <MultiSelect
           options={columnList}
           onValueChange={(value) => {
             console.log(value);
-            setSelectedColumns(value);}
-          }
+            setSelectedColumns(value);}}
           defaultValue={selectedColumns}
           placeholder="Select Columns"
           variant="default"

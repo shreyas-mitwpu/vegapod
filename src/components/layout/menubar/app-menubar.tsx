@@ -5,8 +5,17 @@ import { SidebarToggle } from "./View/sidebar"
 import { SwitchProfile } from "./Profiles/SwitchProfile"
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 import SetIP from '@/app/modals/SetIP'
+import { format } from 'date-fns'
+import { useEffect, useState } from 'react'
+import ConnectionCheck from './ConnectionCheck'
 
 export default function AppMenubar() {
+  const [currTime, setCurrTime] = useState(new Date());
+  useEffect(() => {
+      setInterval(() => {
+          setCurrTime(new Date());
+      }, 1000);
+  }, [])
   return (
     <Menubar className="w-screen border-0 border-b rounded-none" >
       <p className='pl-2 text-xs text-muted-foreground'>Vegapod GUI</p>
@@ -149,7 +158,10 @@ export default function AppMenubar() {
           <MenubarItem>Paste</MenubarItem>
         </MenubarContent>
       </MenubarMenu>
+      <span className="text-muted-foreground text-xs pl-4">{localStorage.getItem('runName') + ' - ' + localStorage.getItem('runId')}</span>
 
+      <span className="text-muted-foreground text-xs pl-4">{format(currTime, 'dd MMM yy HH:mm:ss')}</span>
+      <ConnectionCheck/>
       <div className=' titlebar h-full' />
     </Menubar>
 
