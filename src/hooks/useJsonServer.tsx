@@ -13,7 +13,7 @@ const useJSONServer = (baseURL = "http://localhost:3000") => {
     try {
       const response = await axios.get(`${baseURL}/rawData`);
       return response.data;
-    } catch (err) {
+    } catch (err: any) {
       setError(err.message || "Failed to fetch raw data");
       throw err;
     } finally {
@@ -23,13 +23,13 @@ const useJSONServer = (baseURL = "http://localhost:3000") => {
 
   // POST: Add a new sensor data instance to rawData
   const addRawData = useCallback(
-    async (newData) => {
+    async (newData: any) => {
       setLoading(true);
       setError(null);
       try {
         const response = await axios.post(`${baseURL}/rawData`, newData);
         return response.data;
-      } catch (err) {
+      } catch (err: any) {
         setError(err.message || "Failed to add raw data");
         throw err;
       } finally {
@@ -46,7 +46,7 @@ const useJSONServer = (baseURL = "http://localhost:3000") => {
     try {
       const response = await axios.get(`${baseURL}/errors`);
       return response.data;
-    } catch (err) {
+    } catch (err: any) {
       setError(err.message || "Failed to fetch errors");
       throw err;
     } finally {
@@ -56,13 +56,13 @@ const useJSONServer = (baseURL = "http://localhost:3000") => {
 
   // POST: Add a new error log
   const addError = useCallback(
-    async (newError) => {
+    async (newError: any) => {
       setLoading(true);
       setError(null);
       try {
         const response = await axios.post(`${baseURL}/errors`, newError);
         return response.data;
-      } catch (err) {
+      } catch (err: any) {
         setError(err.message || "Failed to add error");
         throw err;
       } finally {
@@ -73,13 +73,13 @@ const useJSONServer = (baseURL = "http://localhost:3000") => {
   );
 
   const addRun = useCallback(
-    async (newRun) => {
+    async (newRun: any) => {
       setLoading(true);
       setError(null);
       try {
         const response = await axios.post(`${baseURL}/runs`, newRun);
         return response.data;
-      } catch (err) {
+      } catch (err: any) {
         setError(err.message || "Failed to add run");
         throw err;
       } finally {
@@ -94,20 +94,20 @@ const useJSONServer = (baseURL = "http://localhost:3000") => {
     try {
       const response = await axios.get(`${baseURL}/runs`);
       return response.data;
-    } catch (err) {
+    } catch (err: any) {
       setError(err.message || "Failed to fetch runs");
       throw err;
     } finally {
       setLoading(false);
     }
   }, [baseURL]);
-  const getRunById = useCallback(async (id) => {
+  const getRunById = useCallback(async (id: string) => {
     setLoading(true);
     setError(null);
     try {
       const response = await axios.get(`${baseURL}/runs:${id}`);
       return response.data;
-    } catch (err) {
+    } catch (err: any) {
       setError(err.message || "Failed to fetch run");
       throw err;
     } finally {

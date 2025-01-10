@@ -3,18 +3,19 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, } from "
 import { format } from "date-fns";
 import { useEffect, useState } from "react";
 const columnList = [
-  { value: "value", label: "Value", },
+  { value: "value1", label: "Value 1", },
+  { value: "value2", label: "Value 2", },
+  { value: "value3", label: "Value 3", },
   { value: "status", label: "Status", },
 ];
 
 function DataLogTable({ runId }: { runId: string }) {
   const [runRawData, setRunRawData] = useState([]);
-  const [selectedColumns, setSelectedColumns] = useState([]);
+  const [selectedColumns, setSelectedColumns] = useState(columnList.map((column) => column.value));
   const fetchRawData = async () => {
     try {
       const response = await fetch(`http://localhost:3000/rawData?runId=${runId}`); // Replace with your API endpoint
       const data = await response.json();
-      console.log(data);
       setRunRawData(data);
     } catch (error) {
       console.error("Error fetching raw data:", error);
@@ -22,7 +23,7 @@ function DataLogTable({ runId }: { runId: string }) {
   }
   useEffect(() => {
     fetchRawData();
-  }, [])
+  }, [runId])
   return (
     <div>
       <div className="ml-auto w-fit">
@@ -39,12 +40,12 @@ function DataLogTable({ runId }: { runId: string }) {
          
         />
       </div>
-      <div className="rounded-md border overflow-y-auto max-w-[calc(100vw_-_19rem)] max-h-[calc(100vh_-_16rem)] mx-auto overflow-x-auto mt-4">
+      <div className="rounded-md border overflow-y-auto max-w-[calc(100vw_-_19rem)] max-h-[calc(100vh_-_18.5rem)] mx-auto overflow-x-auto mt-4">
 
         <Table className=" ">
           <TableHeader>
             <TableRow>
-              <TableHead className="w-[100px]">Sr. No</TableHead>
+              <TableHead className="w-20">Sr. No</TableHead>
               {
                 selectedColumns.map((column) => (
                   <TableHead className="capitalize">{column}</TableHead>
@@ -56,7 +57,7 @@ function DataLogTable({ runId }: { runId: string }) {
           <TableBody>
             {runRawData.map((instance : any, index : number) => (
               <TableRow key={index}>
-                <TableCell className="font-medium">{index + 1}</TableCell>
+                <TableCell className="font-medium ">{index + 1}</TableCell>
                 {
                   selectedColumns.map((column) => (
                     <TableCell>{instance[column]}</TableCell>

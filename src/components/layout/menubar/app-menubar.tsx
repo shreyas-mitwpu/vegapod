@@ -72,7 +72,7 @@ export default function AppMenubar() {
             Force Reload <MenubarShortcut>⇧⌘R</MenubarShortcut>
           </MenubarItem>
           <MenubarSeparator />
-          <MenubarItem >Toggle Fullscreen</MenubarItem>
+          <MenubarItem onClick={() => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()}>Toggle Fullscreen</MenubarItem>
           <MenubarSeparator />
           <SidebarToggle />
         </MenubarContent>

@@ -1,4 +1,4 @@
-import { createContext, useState, ReactNode, Dispatch, SetStateAction } from "react";
+import { createContext, useState, ReactNode, Dispatch, SetStateAction, useEffect } from "react";
 import { BatteryWarning, Thermometer, Wind, Zap } from "lucide-react";
 
 // Define the types for the context values
@@ -99,6 +99,9 @@ export const DataProvider = ({ children }: DataProviderProps) => {
     podIP: "localhost:8080",
   });
 
+  useEffect(()=>{
+    localStorage.setItem('profile', profile);
+  }, [profile])
 
   return (
     <DataContext.Provider
