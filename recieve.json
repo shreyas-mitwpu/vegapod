@@ -39,16 +39,3 @@
 }
 
 
-
-Idle state:
-– The SDC is open.
-– The emergency brakes are deployed.
-• (HV) Active state:
-– The SDC is closed.
-– The emergency brakes are deployed.
-• Demo state:
-– The SDC is closed.
-– The emergency brakes are retracted / not deployed.
-• Emergency State:
-– The SDC is open.
-– The emergency brakes are deployed.

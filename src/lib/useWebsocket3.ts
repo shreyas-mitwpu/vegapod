@@ -1,7 +1,7 @@
 import { useState, useCallback, useContext } from "react";
 import DataContext from "./context";
 import useTerminal from "@/hooks/useTerminal";
-
+import useJSONServer from '@/hooks/useJsonServer';
 interface UseWebSocketReturn {
   connect: () => void;
   disconnect: () => void;
@@ -12,12 +12,12 @@ interface UseWebSocketReturn {
 
 const useWebSocket = (): UseWebSocketReturn => {
   const { printLine } = useTerminal();
-  const { setRawData, setCurrentData, setIsConnected, ws, setWs, appSetting } =
-    useContext(DataContext);
+  const { setRawData, setCurrentData, setIsConnected, ws, setWs, appSetting } = useContext(DataContext);
   const [isPaused, setIsPaused] = useState(false);
-  const [transmitInterval, setTransmitInterval] =
-    useState<NodeJS.Timeout | null>(null);
+  const [transmitInterval, setTransmitInterval] = useState<NodeJS.Timeout | null>(null);
 
+  const {addRawData} = useJSONServer("http://localhost:3000");
+  
   // Connect to the WebSocket server
   const connect = useCallback(() => {
     console.log("Connecting to WebSocket server...");
@@ -53,12 +53,15 @@ const useWebSocket = (): UseWebSocketReturn => {
       if (!isPaused) {
         try {
           let replaced = event.data?.replace(/'/g, '"');
-          // const data = JSON.parse(replaced);
-          const data = replaced;
+          
+          const data = JSON.parse(replaced);
+          data.tt = Date.now().toString();
+          data.runId = localStorage.getItem("runId");
 
           setRawData((prevData) => [...prevData, data]);
           setCurrentData(data);
-          // console.log(data);
+          addRawData(data);
+
         } catch (error) {
           console.error("Error parsing WebSocket data:", error);
           printLine("Error parsing WebSocket data");

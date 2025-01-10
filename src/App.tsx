@@ -12,15 +12,17 @@ import AppMenubar from "./components/layout/menubar/app-menubar"
 import { useContext } from "react"
 import DataContext from "./lib/context"
 import CLI from "./app/cli/CLI"
+import Sheet from "@/components/layout/sheet/Sheet"
+import DataLog from "./profiles/DataLog"
 
 export default function Page() {
+
   return (
     <>
-    <SidebarProvider>
-      <div className="absolute z-40">
-        <AppMenubar />
-      </div>
-      
+      <SidebarProvider>
+        <div className="absolute z-40">
+          <AppMenubar />
+        </div>
         <AppSidebar />
         <SidebarInset>
           <AppHeader />
@@ -28,6 +30,7 @@ export default function Page() {
             <RenderProfile />
           </div>
           <AppFooter />
+          <Sheet />
         </SidebarInset>
       </SidebarProvider>
     </>
@@ -37,7 +40,7 @@ export default function Page() {
 
 
 const RenderProfile = () => {
-  const {profile} = useContext(DataContext);
+  const { profile } = useContext(DataContext);
   if (profile === 'General') {
     return <General />
   } else if (profile === 'Levitation-test') {
@@ -46,5 +49,7 @@ const RenderProfile = () => {
     return <MotorProfile />
   } else if (profile === 'Terminal') {
     return <CLI />
+  } else if (profile === 'Data Logs') {
+    return <DataLog />
   }
 }

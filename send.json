@@ -6,8 +6,7 @@
         "run": 1,
         "brake": 0
     }
-}
-
+},
 {
     "type":"EMERGENCY_STOP",
     "vehicleId": "VAJRA-2025",
