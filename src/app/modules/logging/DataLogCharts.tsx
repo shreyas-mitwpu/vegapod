@@ -1,5 +1,4 @@
-import React, { useEffect, useState } from 'react'
-import { MyChart } from '../charts/MyChart';
+import  { useEffect, useState } from 'react'
 import SensorChartView from './_components/SensorChartView';
 
 const DataLogCharts = ({ runId }: { runId: string }) => {

@@ -3,18 +3,17 @@ import { Menubar, MenubarContent, MenubarItem, MenubarMenu, MenubarSeparator, Me
 import { ThemeSwitch } from "./View/theme"
 import { SidebarToggle } from "./View/sidebar"
 import { SwitchProfile } from "./Profiles/SwitchProfile"
-import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
-import SetIP from '@/app/modals/SetIP'
 import { format } from 'date-fns'
 import { useEffect, useState } from 'react'
 import ConnectionCheck from './ConnectionCheck'
+import MenubarSetup from './Setup/MenubarSetup'
 
 export default function AppMenubar() {
   const [currTime, setCurrTime] = useState(new Date());
   useEffect(() => {
-      setInterval(() => {
-          setCurrTime(new Date());
-      }, 1000);
+    setInterval(() => {
+      setCurrTime(new Date());
+    }, 1000);
   }, [])
   return (
     <Menubar className="w-screen border-0 border-b rounded-none" >
@@ -96,42 +95,7 @@ export default function AppMenubar() {
           <MenubarItem inset>Add Profile...</MenubarItem>
         </MenubarContent>
       </MenubarMenu>
-      <MenubarMenu>
-        <MenubarTrigger>Setup</MenubarTrigger>
-        <MenubarContent>
-          
-          <Dialog>
-            <DialogTrigger className='w-full hover:bg-muted rounded'>
-              <MenubarItem className='pointer-events-none'>
-                IP Setting
-              </MenubarItem>
-            </DialogTrigger>
-            <DialogContent>
-              <DialogTitle>IP Setting</DialogTitle>
-              <SetIP />
-            </DialogContent>
-          </Dialog>
-
-          <MenubarItem>
-            Redo <MenubarShortcut>⇧⌘Z</MenubarShortcut>
-          </MenubarItem>
-          <MenubarSeparator />
-          <MenubarSub>
-            <MenubarSubTrigger>Find</MenubarSubTrigger>
-            <MenubarSubContent>
-              <MenubarItem>Search the web</MenubarItem>
-              <MenubarSeparator />
-              <MenubarItem>Find...</MenubarItem>
-              <MenubarItem>Find Next</MenubarItem>
-              <MenubarItem>Find Previous</MenubarItem>
-            </MenubarSubContent>
-          </MenubarSub>
-          <MenubarSeparator />
-          <MenubarItem>Cut</MenubarItem>
-          <MenubarItem>Copy</MenubarItem>
-          <MenubarItem>Paste</MenubarItem>
-        </MenubarContent>
-      </MenubarMenu>
+      <MenubarSetup/>
       <MenubarMenu>
         <MenubarTrigger>Help</MenubarTrigger>
         <MenubarContent>
@@ -161,7 +125,7 @@ export default function AppMenubar() {
       <span className="text-muted-foreground text-xs pl-4">{localStorage.getItem('runName') + ' - ' + localStorage.getItem('runId')}</span>
 
       <span className="text-muted-foreground text-xs pl-4">{format(currTime, 'dd MMM yy HH:mm:ss')}</span>
-      <ConnectionCheck/>
+      <ConnectionCheck />
       <div className=' titlebar h-full' />
     </Menubar>
 

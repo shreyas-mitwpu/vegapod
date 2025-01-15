@@ -1,7 +1,7 @@
 import { useState, useCallback, useContext } from "react";
 import DataContext from "./context";
 import useTerminal from "@/hooks/useTerminal";
-import useJSONServer from '@/hooks/useJsonServer';
+import useJSONServer from "@/hooks/useJsonServer";
 interface UseWebSocketReturn {
   connect: () => void;
   disconnect: () => void;
@@ -12,17 +12,25 @@ interface UseWebSocketReturn {
 
 const useWebSocket = (): UseWebSocketReturn => {
   const { printLine } = useTerminal();
-  const { setRawData, setCurrentData, setIsConnected, ws, setWs, appSetting } = useContext(DataContext);
+  const {
+    setRawData,
+    setCurrentData,
+    setIsConnected,
+    ws,
+    setWs,
+    appSetting,
+    setLatency
+  } = useContext(DataContext);
   const [isPaused, setIsPaused] = useState(false);
   const [transmitInterval, setTransmitInterval] = useState<NodeJS.Timeout | null>(null);
 
-  const {addRawData} = useJSONServer("http://localhost:3000");
-  
+  const { addRawData } = useJSONServer("http://localhost:3000");
+
   // Connect to the WebSocket server
   const connect = useCallback(() => {
     console.log("Connecting to WebSocket server...");
     printLine("Connecting to WebSocket server...");
-  
+
     if (ws) return;
 
     const newWs = new WebSocket(`ws://${appSetting.podIP}/ws`);
@@ -32,36 +40,50 @@ const useWebSocket = (): UseWebSocketReturn => {
       printLine("WebSocket connection opened");
       setIsConnected(true);
 
-     // Start transmitting data every second (or your desired frequency)
-     var previousData : string | null = null; // Store the previous value for comparison
+      // Start transmitting data every second (or your desired frequency)
+      var previousData: string | null = null; // Store the previous value for comparison
 
-     const interval = setInterval(() => {
-         const currentData = localStorage.getItem("controlData");
-         
-         // Send data only if it's different from the previous value
-         if (currentData !== previousData) {
-             newWs.send(currentData || '0');
-             previousData = currentData; // Update the previous value
-         }
-     }, 10);
-     
-     setTransmitInterval(interval);
+      const interval = setInterval(() => {
+        const currentData = localStorage.getItem("controlData");
+        
+        // Send data only if it's different from the previous value
+        if (currentData !== previousData) {
+          newWs.send(currentData || "0");
+          previousData = currentData; // Update the previous value
+        }
+      }, 100);
 
+      setInterval(() => {
+        if (newWs.readyState !== 1) return;
+
+        const ltTime = { tt: Date.now().toString(), type: "latency" };
+        newWs.send(JSON.stringify(ltTime));
+      }, 1000);
+
+      setTransmitInterval(interval);
     };
 
     newWs.onmessage = (event: any) => {
       if (!isPaused) {
         try {
           let replaced = event.data?.replace(/'/g, '"');
-          
           const data = JSON.parse(replaced);
-          data.tt = Date.now().toString();
-          data.runId = localStorage.getItem("runId");
 
-          setRawData((prevData) => [...prevData, data]);
-          setCurrentData(data);
-          addRawData(data);
+          if (data.type === "latency-response") {
 
+            const currentTime = Number(Date.now().toString());
+            const latency = currentTime - Number(data.tt); 
+            setLatency(latency);
+
+          } else if (data.type === "data") {
+
+            data.tt = Date.now().toString();
+            data.runId = localStorage.getItem("runId");
+
+            setRawData((prevData) => [...prevData, data]);
+            setCurrentData(data);
+            addRawData(data);
+          }
         } catch (error) {
           console.error("Error parsing WebSocket data:", error);
           printLine("Error parsing WebSocket data");
@@ -77,12 +99,14 @@ const useWebSocket = (): UseWebSocketReturn => {
       if (transmitInterval) {
         clearInterval(transmitInterval);
         setTransmitInterval(null);
+        setLatency(0);
       }
     };
 
     newWs.onerror = (error: any) => {
       console.error("WebSocket error:", error);
       printLine("WebSocket error:", "error");
+      setLatency(0);
     };
   }, [ws, isPaused]);
 
@@ -92,6 +116,7 @@ const useWebSocket = (): UseWebSocketReturn => {
     setWs(null);
     ws.close();
     setIsConnected(false);
+    setLatency(0);
     printLine("WebSocket connection closed");
   }, [ws]);
 

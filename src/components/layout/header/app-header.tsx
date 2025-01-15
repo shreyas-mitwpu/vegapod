@@ -1,5 +1,5 @@
 import { Separator } from "@/components/ui/separator"
-import { ModeToggle } from "@/components/ui/theme-mode-toggle"
+// import { ModeToggle } from "@/components/ui/theme-mode-toggle"
 import Controls from "./Controls"
 import Warnings from "../warnings/Warnings"
 import { RunConfig } from "@/app/modals/RunConfig"
@@ -11,7 +11,7 @@ const AppHeader = () => {
             <Separator orientation="vertical" className="mr-2 h-4" />
             <Controls />
             <RunConfig/>
-            <ModeToggle />
+            {/* <ModeToggle /> */}
         </header>
     )
 }

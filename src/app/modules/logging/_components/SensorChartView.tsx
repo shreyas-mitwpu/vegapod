@@ -39,7 +39,7 @@ const SensorChartView = ({ rawData, dataTypes, title }: { rawData: any, dataType
                         tickMargin={10}
                         axisLine={false}
                     />
-                    <YAxis tickMargin={10} />
+                    <YAxis tickMargin={10}  />
                     <ChartLegend />
                     <ChartTooltip content={<ChartTooltipContent />} />
                     {
