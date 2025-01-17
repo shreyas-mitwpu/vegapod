@@ -1,20 +1,19 @@
 import podModalImage from "@/assets/podModal.png";
-// import Draggable from "react-draggable";
 
 const Modal = () => {
-  const modalWidth = "1/3";
-  const widthClasses = {
+  const modalWidth = '10/12';
+  const widthClasses = {  
     "1/3": "w-1/3 text-sm",
     "1/2": "w-1/2 text-sm",
     "1/4": "w-1/4 text-sm",
     "1/6": "w-1/6 text-xs",
+    "10/12": "w-10/12 text-sm",
   };
 
   return (
-    // <Draggable>
-      <div className="">
+      <div className="relative cursor-grab" >
         <div
-          className={`flex justify-between items-center ${widthClasses[modalWidth]} mx-auto h-10 `}
+          className={`flex justify-between items-center ${widthClasses[modalWidth]} mx-auto h-10 w-`}
         >
           <div className=" h-fit left-9 top-16 text-white bg-green-500 p-1 rounded-md">
             info
@@ -76,7 +75,6 @@ const Modal = () => {
           </div>
         </div>
       </div>
-    // </Draggable>
   );
 };
 

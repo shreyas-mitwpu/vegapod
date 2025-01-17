@@ -1,31 +1,37 @@
+// import React, { useState, DragEvent } from "react";
+import Modal from "@/app/modules/modal/Modal";
 import { MyChart } from "@/app/modules/charts/MyChart";
 import MyTable from "@/app/modules/table/MyTable";
-import Modal from "@/app/modules/modal/Modal";
-// import { DragDropContext, Draggable } from "react-beautiful-dnd";
-import Draggable from "react-draggable";
+
+import Dashboard from "@/components/dnd/DragNDrop";
+import Model from "@/app/modules/modal/Model-3D";
+
 
 const General = () => {
+  
+  const components = [
+    {
+      id: 1,
+      content: <Modal />,
+    },
+    {
+      id: 2,
+      content: <MyChart dataTypes={["desktop"]} />,
+    },
+    {
+      id: 3,
+      content: <MyTable />,
+    },
+    {
+      id: 4,
+      content: <MyTable />,
+    },
+  ];
+
   return (
     <>
-      <div className="">
-        <Draggable>
-          <div className=" ">
-            <Modal />
-          </div>
-        </Draggable>
-
-        <Draggable>
-          <div className="w-fit">
-            <MyChart dataTypes={["desktop"]} />
-          </div>
-        </Draggable>
-
-        <Draggable>
-          <div className="w-fit">
-            <MyTable />
-          </div>
-        </Draggable>
-      </div>
+      <Dashboard componentArray={components}/>
+      {/* <Model/> */}
     </>
   );
 };
