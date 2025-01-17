@@ -31,7 +31,7 @@ const General = () => {
   return (
     <>
       <Dashboard componentArray={components}/>
-      {/* <Model/> */}
+      <Model/>
     </>
   );
 };
