@@ -1,12 +1,11 @@
 import React, { useState, DragEvent } from "react";
 
-
 interface Component {
   id: number;
   content: React.ReactNode;
 }
 
-const Dashboard = ({componentArray}: {componentArray: Component[]}) => {
+const Dashboard = ({ componentArray }: { componentArray: Component[] }) => {
   const [components, setcomponents] = useState<Component[]>(componentArray);
 
   const [draggedIndex, setDraggedIndex] = useState<number | null>(null);
@@ -27,15 +26,13 @@ const Dashboard = ({componentArray}: {componentArray: Component[]}) => {
 
     setcomponents((prevcomponents) => {
       const newcomponents = [...prevcomponents];
-      const [draggedCard] = newcomponents.splice(draggedIndex, 1);
-      newcomponents.splice(dropIndex, 0, draggedCard);
+
+      [newcomponents[dropIndex], newcomponents[draggedIndex]] = [newcomponents[draggedIndex], newcomponents[dropIndex]];
       return newcomponents;
     });
 
     setDraggedIndex(null);
   };
-
-
 
   return (
     <div className="p-6 min-h-screen">
@@ -43,16 +40,15 @@ const Dashboard = ({componentArray}: {componentArray: Component[]}) => {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {components.map((component, index) => (
           <div
+            key={component.id}  
             className="h-fit"
             draggable
-            onDragStart={(e) => handleDragStart(e, index)} 
+            onDragStart={(e) => handleDragStart(e, index)}
             onDragOver={(e) => {
               e.preventDefault();
               handleDragOver(e);
             }}
-            onDrop={(e) => handleDrop(e, index)} 
-            key={index}
-            
+            onDrop={(e) => handleDrop(e, index)}
           >
             {component.content}
           </div>

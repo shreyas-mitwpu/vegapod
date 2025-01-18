@@ -23,7 +23,7 @@ const Model = () => {
   return (
     <div>
       <Canvas
-        className="bg-gray-200 rounded-xl"
+        className="bg-gray-50 rounded-xl"
         onWheel={(e) => e.stopPropagation()}
         style={{ height: "60vh", width: "50vw" }}
         camera={{ position: [0, 0, 4], fov: 30 }}
