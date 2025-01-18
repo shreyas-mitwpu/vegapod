@@ -11,15 +11,15 @@ const AppFooter = () => {
         <div className='flex h-16  items-center gap-2 border-t p-4'>
             <p className='text-sm text-muted-foreground'>Pod Position:</p>
             <div>
-                12m
+                2m <span className="text-sm text-muted-foreground">(40%)</span>
             </div>
             <div className='flex flex-1 flex-col'>
-                <span className='w-fit transition-all' style={{ paddingLeft: `30%`, transform: 'translateX(-75px)' }}><PodVector /></span>
+                <span className='w-fit transition-all' style={{ paddingLeft: `40%`, transform: 'translateX(-75px)' }}><PodVector /></span>
 
-                <Progress value={30} />
+                <Progress value={40} />
             </div>
             <div>
-                48m
+                5m
             </div>
             <div>
                 <Tooltip>

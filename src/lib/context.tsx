@@ -42,6 +42,8 @@ interface DataContextType {
   setAppSetting: Dispatch<SetStateAction<AppSettingProps>>;
   latency: number,
   setLatency: Dispatch<SetStateAction<number>>,
+  podContData: any,
+  setPodContData: Dispatch<SetStateAction<any>>
 }
 
 interface DataProviderProps {
@@ -104,7 +106,10 @@ export const DataProvider = ({ children }: DataProviderProps) => {
   });
 
   const [latency, setLatency] = useState(0)
-
+  const [podContData, setPodContData] = useState<any>({
+    breakAnalysis: true,
+    breakAnalysisData: [],
+  })
   useEffect(()=>{
     localStorage.setItem('profile', profile);
   }, [profile])
@@ -129,7 +134,9 @@ export const DataProvider = ({ children }: DataProviderProps) => {
         appSetting, 
         setAppSetting,
         latency,
-        setLatency
+        setLatency,
+        podContData,
+        setPodContData
       }}
     >
       {children}

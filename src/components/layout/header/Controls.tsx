@@ -56,25 +56,7 @@ const Controls = () => {
       }}>Emergency Stop</Button>
 
 
-      {/* <div className="inline-flex -space-x-px rounded-lg shadow-sm shadow-black/5 rtl:space-x-reverse">
-
-        <Button
-          className="rounded-none shadow-none first:rounded-s-lg last:rounded-e-lg focus-visible:z-10"
-          variant=""
-          aria-label="Flip Horizontal"
-          onClick={() => localStorage.setItem('controlData', "1")}
-        >
-          Apply Break
-        </Button>
-        <Button
-          className="rounded-none shadow-none first:rounded-s-lg last:rounded-e-lg focus-visible:z-10"
-          variant=""
-          aria-label="Flip Vertical"
-          onClick={() => localStorage.setItem('controlData', "0")}
-        >
-          Release Break
-        </Button>
-      </div> */}
+      
     </div>
   )
 }

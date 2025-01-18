@@ -1,6 +1,6 @@
 import React from 'react';
 import useTerminal from '@/hooks/useTerminal';
-import { formatISO } from "date-fns";
+import { format } from "date-fns";
 import { Button } from '@/components/ui/button';
 
 const CLI: React.FC = () => {
@@ -16,7 +16,7 @@ const CLI: React.FC = () => {
                 {lines.map((line, index) => (
                     <div key={index}>
                         <span className='text-muted-foreground'>
-                            [{formatISO(line.tt, { representation: 'time' })}]
+                            {format(new Date(line.tt), 'pp')} &gt;
                         </span>  
                         <span className={line.type == 'error' ? 'text-red-500' : ''}> {line.text}</span>
                         
