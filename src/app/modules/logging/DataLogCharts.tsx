@@ -17,10 +17,12 @@ const DataLogCharts = ({ runId }: { runId: string }) => {
       }, [runId])
   return (
     <main>
-        <div className='flex gap-4'>
+        <div className='grid grid-cols-2 gap-4'>
        
-        <SensorChartView dataTypes={["value1", "value2", "value3"]} rawData={runRawData} title='Sensor Data'/>
-      
+        <SensorChartView dataTypes={["BMS_Voltage", "Break_Pressure", "Curr_Cont"]} rawData={runRawData} title='General'/>
+        <SensorChartView dataTypes={["BMS_Temp_1", "BMS_Temp_2", "BMS_Temp_3"]} rawData={runRawData} title='BMS Temperature'/>
+        <SensorChartView dataTypes={["LIM_Gap_1", "LIM_Gap_2", "LIM_Gap_3", "LIM_Gap_4"]} rawData={runRawData} title='LIM Air Gap'/>
+
 
         </div>
     </main>

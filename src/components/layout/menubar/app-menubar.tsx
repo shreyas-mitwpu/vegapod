@@ -7,6 +7,7 @@ import { format } from 'date-fns'
 import { useEffect, useState } from 'react'
 import ConnectionCheck from './ConnectionCheck'
 import MenubarSetup from './Setup/MenubarSetup'
+import HelpModal from './Help/HelpModal'
 
 export default function AppMenubar() {
   const [currTime, setCurrTime] = useState(new Date());
@@ -97,30 +98,8 @@ export default function AppMenubar() {
       </MenubarMenu>
       <MenubarSetup/>
       <MenubarMenu>
-        <MenubarTrigger>Help</MenubarTrigger>
-        <MenubarContent>
-          <MenubarItem>
-            Undo <MenubarShortcut>⌘Z</MenubarShortcut>
-          </MenubarItem>
-          <MenubarItem>
-            Redo <MenubarShortcut>⇧⌘Z</MenubarShortcut>
-          </MenubarItem>
-          <MenubarSeparator />
-          <MenubarSub>
-            <MenubarSubTrigger>Find</MenubarSubTrigger>
-            <MenubarSubContent>
-              <MenubarItem>Search the web</MenubarItem>
-              <MenubarSeparator />
-              <MenubarItem>Find...</MenubarItem>
-              <MenubarItem>Find Next</MenubarItem>
-              <MenubarItem>Find Previous</MenubarItem>
-            </MenubarSubContent>
-          </MenubarSub>
-          <MenubarSeparator />
-          <MenubarItem>Cut</MenubarItem>
-          <MenubarItem>Copy</MenubarItem>
-          <MenubarItem>Paste</MenubarItem>
-        </MenubarContent>
+        <HelpModal/>
+        
       </MenubarMenu>
       <span className="text-muted-foreground text-xs pl-4">{localStorage.getItem('runName') + ' - ' + localStorage.getItem('runId')}</span>
 

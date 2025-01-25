@@ -1,13 +1,22 @@
 // import MyTable from "@/app/modules/table/MyTable";
 
+import GlobalSensorChartView from "@/components/profile-comp/GlobalSensorChartView"
+import GlobalSensorTableView from "@/components/profile-comp/GlobalSensorTableView"
+
 const General = () => {
   return (
     <div >
 
       {/* <MyChart dataTypes={["desktop", "mobile"]} /> */}
       {/* <MyTable/> */}
+      <div className="grid grid-cols-3 gap-2">
+        <GlobalSensorChartView dataTypes={["BMS_Voltage"]} title="BMS Voltage" animationDuration={0} chartType={"monotone"} lineColor="#F1C40F" unit=' V' />
+        <GlobalSensorChartView dataTypes={["Break_Pressure"]} title="Breaking Pressure" animationDuration={0} chartType={"monotone"} lineColor="#2ECC71" unit=' Bar' />
+        <GlobalSensorChartView dataTypes={["Curr_Cont"]} title="Current Controller" animationDuration={0} chartType={"monotone"} lineColor="#3498DB" unit=' A' />
+        <GlobalSensorTableView dataTypes={["BMS_Temp_1", "BMS_Temp_2", "BMS_Temp_3", "BMS_Temp_4", "BMS_Temp_5", "BMS_Temp_6", "BMS_Temp_7", "BMS_Temp_8"]} unit="V" title="BMS Temperature" />
+        <GlobalSensorTableView dataTypes={["LIM_Gap_1", "LIM_Gap_2", "LIM_Gap_3", "LIM_Gap_4", "LIM_Gap_5", "LIM_Gap_6", "LIM_Gap_7", "LIM_Gap_8"]} unit="V" title="LIM Air Gap" />
 
-
+      </div>
 
     </div>
   )

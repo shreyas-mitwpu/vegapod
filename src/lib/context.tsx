@@ -1,6 +1,7 @@
 import { createContext, useState, ReactNode, Dispatch, SetStateAction, useEffect } from "react";
 import { BatteryWarning, Thermometer, Wind, Zap } from "lucide-react";
 
+
 // Define the types for the context values
 interface AppState {
   setupOpen: boolean;
@@ -24,8 +25,8 @@ type HeaderErrors = Record<string, ErrorDetail>;
 interface DataContextType {
   rawData: any[];
   setRawData: Dispatch<SetStateAction<any[]>>;
-  currentData: any[];
-  setCurrentData: Dispatch<SetStateAction<any[]>>;
+  currentData: any;
+  setCurrentData: Dispatch<SetStateAction<any>>;
   isConnected: boolean;
   setIsConnected: Dispatch<SetStateAction<boolean>>;
   ws: any;
@@ -43,7 +44,12 @@ interface DataContextType {
   latency: number,
   setLatency: Dispatch<SetStateAction<number>>,
   podContData: any,
-  setPodContData: Dispatch<SetStateAction<any>>
+  setPodContData: Dispatch<SetStateAction<any>>,
+  dlPaused: boolean,
+  setDLPused: Dispatch<SetStateAction<boolean>>,
+  instancePaused: boolean,
+  setInstancePaused: Dispatch<SetStateAction<boolean>>
+
 }
 
 interface DataProviderProps {
@@ -60,9 +66,12 @@ const DataContext = createContext<DataContextType>({} as DataContextType);
 
 export const DataProvider = ({ children }: DataProviderProps) => {
   const [rawData, setRawData] = useState<any[]>([]);
-  const [currentData, setCurrentData] = useState<any[]>([]);
+  const [currentData, setCurrentData] = useState<any>({});
   const [isConnected, setIsConnected] = useState<boolean>(false);
   const [ws, setWs] = useState<WebSocket | null>(null);
+  const [dlPaused, setDLPused] = useState<boolean>(false);
+  const [instancePaused, setInstancePaused] = useState<boolean>(false);
+
   // useEffect(() => {
   //   // const myWs
   //   setWs(new WebSocket("ws://172.20.10.2/ws"));
@@ -107,12 +116,27 @@ export const DataProvider = ({ children }: DataProviderProps) => {
 
   const [latency, setLatency] = useState(0)
   const [podContData, setPodContData] = useState<any>({
-    breakAnalysis: true,
+    breakAnalysis: false,
     breakAnalysisData: [],
+    limAnalysis: false,
+    breaking: 0,
+    lim: 0,
+    levitation: 0,
+    levitationMode: {
+      lateral: true,
+      longitudnal: true,
+    },
+    levitationAnalysis: false,
+    cooling: 0,
   })
+
   useEffect(()=>{
     localStorage.setItem('profile', profile);
   }, [profile])
+
+  useEffect(()=>{
+    console.log(instancePaused);
+  }, [instancePaused])
 
   return (
     <DataContext.Provider
@@ -136,7 +160,11 @@ export const DataProvider = ({ children }: DataProviderProps) => {
         latency,
         setLatency,
         podContData,
-        setPodContData
+        setPodContData,
+        dlPaused,
+        setDLPused,
+        instancePaused,
+        setInstancePaused
       }}
     >
       {children}

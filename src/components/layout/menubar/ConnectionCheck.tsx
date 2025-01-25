@@ -1,6 +1,7 @@
 import { useState, useEffect, useContext } from "react";
 import axios from "axios";
 import DataContext from "@/lib/context";
+import { toast } from "sonner";
 
 const ConnectionCheck = () => {
   const [isDBConnected, setIsDBConnected] = useState(false); // Tracks connection status
@@ -19,6 +20,9 @@ const ConnectionCheck = () => {
         }
       } catch (error) {
         setIsDBConnected(false);
+        // Get out of the interval
+        clearInterval(intervalId);
+        toast.error("Connection Refused by DB. Error connecting to server")
         // setMessage("Connection is NOT OK. (Error connecting to server)");
       }
     }, 1000); // 1-second interval
