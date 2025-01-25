@@ -36,7 +36,7 @@ export function RunSelector({ onSelect, defaultValue }: { onSelect: (runId: stri
             onSelect(e);
         }} defaultValue={defaultValue}  >
             <SelectTrigger className="w-fit border-none pl-0">
-                <div className="text-xl font-bold flex mr-2"> {selectedRun.name} </div>
+                <div className="text-xl font-bold flex mr-2"> {selectedRun.name?? "Loading..."} </div>
             </SelectTrigger>
             <SelectContent position="popper" side="bottom" >
                 <SelectGroup>
