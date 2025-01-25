@@ -1,19 +1,24 @@
-import React, { useState, DragEvent } from "react";
+import React, { useState, DragEvent, MouseEvent } from "react";
 
 interface Component {
   id: number;
   content: React.ReactNode;
 }
 
-const Dashboard = ({ componentArray }: { componentArray: Component[] }) => {
+const   Dashboard = ({ componentArray }: { componentArray: Component[] }) => {
   const [components, setcomponents] = useState<Component[]>(componentArray);
 
   const [draggedIndex, setDraggedIndex] = useState<number | null>(null);
 
   const handleDragStart = (e: DragEvent<HTMLDivElement>, index: number) => {
     setDraggedIndex(index);
-    // e.currentTarget.classList.add("opacity-50");
+    
+    // const emptyImage = new Image();
+    // emptyImage.src = '';
+
   };
+
+  
 
   const handleDragOver = (e: DragEvent<HTMLDivElement>) => {
     e.preventDefault();
@@ -35,7 +40,7 @@ const Dashboard = ({ componentArray }: { componentArray: Component[] }) => {
   };
 
   return (
-    <div className="p-6 min-h-screen">
+    <>
       <h1 className="text-2xl font-bold mb-6">General Profile</h1>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {components.map((component, index) => (
@@ -54,7 +59,7 @@ const Dashboard = ({ componentArray }: { componentArray: Component[] }) => {
           </div>
         ))}
       </div>
-    </div>
+    </>
   );
 };
 

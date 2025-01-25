@@ -4,11 +4,13 @@ import { MyChart } from "@/app/modules/charts/MyChart";
 import MyTable from "@/app/modules/table/MyTable";
 
 import Dashboard from "@/components/dnd/DragNDrop";
-import Model from "@/app/modules/modal/Model-3D";
-
+// import Dashboard from "@/components/dnd/Dnd-2";
+// import Model from "@/app/modules/modal/Pod-model";
+// import { Canvas } from "@react-three/fiber";
+// import { OrbitControls } from "@react-three/drei";
+import Three from '@/app/modules/modal/Three';
 
 const General = () => {
-  
   const components = [
     {
       id: 1,
@@ -30,8 +32,9 @@ const General = () => {
 
   return (
     <>
-      <Dashboard componentArray={components}/>
-      <Model/>
+      <Dashboard componentArray={components} />
+
+      <Three/>
     </>
   );
 };

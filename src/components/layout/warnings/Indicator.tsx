@@ -1,5 +1,14 @@
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
+/*************  ✨ Codeium Command ⭐  *************/
+/**
+ * A component that displays a colored circle with an icon and a tooltip
+ * with the given name. The color and animation of the circle are determined
+ * by the status.
+ *
+ * @param {{ name: string, status: string, icon: React.ReactNode }} props
+ * @returns {React.ReactElement}
+ */
 const Indicator = ({ name, status, icon }: {
     name: string;
     status: string;
