@@ -5,13 +5,14 @@ import App from './App.tsx'
 
 import { ThemeProvider } from './components/ui/theme-provider.tsx'
 import { TooltipProvider } from './components/ui/tooltip.tsx'
-import { Toaster } from 'sonner'
+// import { Toaster } from 'sonner'
 // import {
 //   createBrowserRouter,
 //   RouterProvider,
 // } from "react-router-dom";
 // import CLI from './app/cli/CLI.tsx'
 import { DataProvider } from './lib/context.tsx'
+import { Toaster } from './components/ui/sonner.tsx'
 
 
 // const router = createBrowserRouter([

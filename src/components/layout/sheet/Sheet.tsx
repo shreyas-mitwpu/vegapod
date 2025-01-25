@@ -17,8 +17,7 @@ const SheetProvider = () => {
       const isInputFocused =
         activeElement &&
         (activeElement.tagName === "INPUT" ||
-          activeElement.tagName === "TEXTAREA" ||
-          activeElement.isContentEditable);
+          activeElement.tagName === "TEXTAREA");
 
       if (!isInputFocused && (event.key === "T" || event.key === "t")) {
         setIsOpen((prev) => !prev); // Toggle the state using the functional updater

@@ -1,27 +1,19 @@
-import { Button } from "@/components/ui/button"
-import {
-    Dialog,
-    DialogContent,
-    DialogDescription,
-    DialogFooter,
-    DialogHeader,
-    DialogTitle,
-    DialogTrigger,
-} from "@/components/ui/dialog"
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger, } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Separator } from "@/components/ui/separator"
 import useJSONServer from "@/hooks/useJsonServer"
 import { format } from "date-fns"
 import { useEffect, useState } from "react"
+import { Button } from "@/components/ui/button";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, } from "@/components/ui/table"
+
 
 export function RunConfig() {
-    const [activeRun, setActiveRun] = useState({ name: '' });
+    const [activeRun, setActiveRun] = useState({ name: '', id: '' });
     const { getAllRuns, addRun } = useJSONServer();
     const [allRuns, setAllRuns] = useState([]);
-    const [newRun, setNewRun] = useState({
-        name: '',
-    });
+    const [newRun, setNewRun] = useState({ name: '', id: '' });
     useEffect(() => {
         const fetchRuns = async () => {
             const response = await getAllRuns();
@@ -44,6 +36,7 @@ export function RunConfig() {
         });
         setActiveRun(response);
         localStorage.setItem('runId', response.id);
+        localStorage.setItem('runName', response.name);
         const response2 = await getAllRuns();
         setAllRuns(response2);
     }
@@ -57,12 +50,12 @@ export function RunConfig() {
     return (
         <Dialog>
             <DialogTrigger asChild>
-                <Button variant="secondary">Run Config</Button>
+                <Button variant="secondary" className="items-center">Run Configuration  </Button>
             </DialogTrigger>
             <DialogContent className="">
 
                 <DialogHeader>
-                    <DialogTitle>Run Config</DialogTitle>
+                    <DialogTitle>Run Configuration</DialogTitle>
                     <DialogDescription>
                         Configure run profile, the current data will be logged according to the selected run.
                     </DialogDescription>
@@ -86,21 +79,39 @@ export function RunConfig() {
                     <span className="font-semibold text-lg">Runs</span>
                     <p className="text-sm">Current Run: {activeRun?.name}</p>
                 </div>
-                <div className="flex flex-col cursor-pointer">
-                    {allRuns.map((run: any, index) => (
-                        <div key={index} className={`flex gap-2 items-center w-full hover:bg-muted/40 p-2 rounded ${activeRun.id === run.id ? 'bg-muted/40' : ''
-                            }`}
-                            onClick={() => {
-                                setActiveRun(run);
-                                localStorage.setItem('runId', run.id);
-                            }}>
-                            <span className="w-10">{index + 1}</span>
-                            <span className="flex-grow">{run.name}</span>
-                            <span className="text-foreground/80 mr-4">{run.id}</span>
-                            <span className="text-foreground/80">
-                                {format(new Date(run.createdAt), 'dd-MM-yy hh:mm')}</span>
-                        </div>
-                    ))}
+                <div className="max-h-[300px] overflow-y-auto w-full">
+                    <Table>
+                        <TableHeader>
+                            <TableRow>
+                                <TableHead>#</TableHead>
+                                <TableHead className="">Run Title</TableHead>
+                                <TableHead>Run Id</TableHead>
+                                <TableHead className="text-right">Created at</TableHead>
+                                {/* <TableHead>Action</TableHead> */}
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody className="">
+                            {
+                                allRuns.map((run: any, index: number) => (
+                                    <TableRow key={run.id} className={activeRun?.id === run.id ? 'bg-muted cursor-pointer' : 'cursor-pointer'}
+                                        onClick={() => {
+                                            localStorage.setItem('runId', run.id);
+                                            localStorage.setItem('runName', run.name);
+                                            setActiveRun(run);
+                                        }}
+                                    >
+                                        <TableCell>{index + 1}</TableCell>
+                                        <TableCell>{run.name}</TableCell>
+                                        <TableCell>{run.id}</TableCell>
+                                        <TableCell className="text-right">{format(new Date(run.createdAt), 'PPp')}</TableCell>
+                                        {/* <TableCell>
+                                        <RunActionMenu runId={run.id}/>
+                                    </TableCell> */}
+                                    </TableRow>
+                                ))
+                            }
+                        </TableBody>
+                    </Table>
                 </div>
             </DialogContent>
         </Dialog>

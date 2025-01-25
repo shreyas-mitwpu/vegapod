@@ -1,4 +1,4 @@
-import { createContext, useState, ReactNode, Dispatch, SetStateAction } from "react";
+import { createContext, useState, ReactNode, Dispatch, SetStateAction, useEffect } from "react";
 import { BatteryWarning, Thermometer, Wind, Zap } from "lucide-react";
 
 // Define the types for the context values
@@ -40,6 +40,10 @@ interface DataContextType {
   setProfile: Dispatch<SetStateAction<string>>;
   appSetting: AppSettingProps;
   setAppSetting: Dispatch<SetStateAction<AppSettingProps>>;
+  latency: number,
+  setLatency: Dispatch<SetStateAction<number>>,
+  podContData: any,
+  setPodContData: Dispatch<SetStateAction<any>>
 }
 
 interface DataProviderProps {
@@ -48,6 +52,7 @@ interface DataProviderProps {
 
 interface AppSettingProps{
   podIP: string;
+  dataLogFreq: number
 }
 
 // Create the context with default values
@@ -97,8 +102,17 @@ export const DataProvider = ({ children }: DataProviderProps) => {
 
   const [appSetting, setAppSetting] = useState<AppSettingProps>({
     podIP: "localhost:8080",
+    dataLogFreq: 1000,
   });
 
+  const [latency, setLatency] = useState(0)
+  const [podContData, setPodContData] = useState<any>({
+    breakAnalysis: true,
+    breakAnalysisData: [],
+  })
+  useEffect(()=>{
+    localStorage.setItem('profile', profile);
+  }, [profile])
 
   return (
     <DataContext.Provider
@@ -118,7 +132,11 @@ export const DataProvider = ({ children }: DataProviderProps) => {
         profile,
         setProfile,
         appSetting, 
-        setAppSetting
+        setAppSetting,
+        latency,
+        setLatency,
+        podContData,
+        setPodContData
       }}
     >
       {children}

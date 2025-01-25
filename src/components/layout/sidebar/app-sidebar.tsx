@@ -10,8 +10,8 @@ import {
   SidebarRail,
 } from "@/components/ui/sidebar"
 import Logo from "./Logo"
+import SidebarControl from "./control"
 
-// This is sample data.
 export const appData = {
   versions: ["General", "Levitation-test", "Motor-test", "Terminal", "Data Logs"],
   navMain: [
@@ -153,9 +153,9 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         
       </SidebarHeader>
       <SidebarContent>
-
+        <SidebarControl/>
       </SidebarContent>
       <SidebarRail />
-    </Sidebar>
+    </Sidebar>  
   )
 }
