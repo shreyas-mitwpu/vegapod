@@ -9,6 +9,6 @@
     "paths": {
       "@/*": ["./src/*"]
     },
-    "types": ["@react-three/fiber", "@react-three/drei"]
+    // "types": ["@react-three/fiber", "@react-three/drei"]
   }
 }
