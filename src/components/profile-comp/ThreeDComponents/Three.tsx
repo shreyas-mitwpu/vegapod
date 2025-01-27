@@ -1,8 +1,7 @@
-import { Suspense, useEffect, useRef, useState } from "react";
+import { Suspense, useEffect} from "react";
 import { Canvas } from '@react-three/fiber';
-import { OrbitControls, useGLTF, PerspectiveCamera, OrthographicCamera, Stage, AccumulativeShadows, RandomizedLight, Environment, Center, PresentationControls, MeshReflectorMaterial, Float } from '@react-three/drei'
-import { Color, RectAreaLight } from "three";
-import Model from "@/components/profile-comp/ThreeDComponents/Model";
+import { OrbitControls, useGLTF,  OrthographicCamera, Stage, AccumulativeShadows, RandomizedLight,  Center } from '@react-three/drei'
+import {Model} from "@/components/profile-comp/ThreeDComponents/Model";
 
 
 

@@ -2,9 +2,9 @@ import { Progress } from "@/components/ui/progress"
 import { Button } from '@/components/ui/button'
 import { ReloadIcon } from '@radix-ui/react-icons'
 import { Tooltip, TooltipContent, TooltipTrigger, } from "@/components/ui/tooltip"
-import { useEffect, useState } from "react"
+import {  useState } from "react"
 const AppFooter = () => {
-    const [progress, setProgress] = useState(40);
+    const [progress] = useState(40);
     
     return (
         <div className='flex h-16  items-center gap-2 border-t p-4'>

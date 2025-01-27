@@ -1,8 +1,8 @@
-import React from 'react'
-import Three from '@/components/profile-comp/ThreeDComponents/Three'
-type Props = {}
 
-const ThreeDProfile = (props: Props) => {
+import Three from '@/components/profile-comp/ThreeDComponents/Three'
+
+
+const ThreeDProfile = () => {
   return (
     <div>
       <div>
