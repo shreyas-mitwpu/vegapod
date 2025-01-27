@@ -13,7 +13,7 @@ import Logo from "./Logo"
 import SidebarControl from "./control"
 
 export const appData = {
-  versions: ["General", "Levitation-test", "Motor-test", "Terminal", "Data Logs"],
+  versions: ["General", "Levitation-test", "Motor-test", "Terminal", "Data Logs", "3D View and Analysis"],
   navMain: [
     {
       title: "Getting Started",

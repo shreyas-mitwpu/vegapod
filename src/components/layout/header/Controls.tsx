@@ -42,7 +42,7 @@ const Controls = () => {
               isPaused ? (
                 <PlayIcon fill="green" stroke="green"/>
               ) : (
-                <PauseIcon fill="white" stroke="white"/>
+                <PauseIcon  className="text-foreground"/>
               )
             }
           </Button>

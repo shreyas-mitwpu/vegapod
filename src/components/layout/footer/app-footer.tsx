@@ -1,25 +1,24 @@
 import { Progress } from "@/components/ui/progress"
 import { Button } from '@/components/ui/button'
 import { ReloadIcon } from '@radix-ui/react-icons'
-import {
-    Tooltip,
-    TooltipContent,
-    TooltipTrigger,
-} from "@/components/ui/tooltip"
+import { Tooltip, TooltipContent, TooltipTrigger, } from "@/components/ui/tooltip"
+import { useEffect, useState } from "react"
 const AppFooter = () => {
+    const [progress, setProgress] = useState(40);
+    
     return (
         <div className='flex h-16  items-center gap-2 border-t p-4'>
             <p className='text-sm text-muted-foreground'>Pod Position:</p>
             <div>
-                2m <span className="text-sm text-muted-foreground">(40%)</span>
+                40m <span className="text-sm text-muted-foreground">(40%)</span>
             </div>
             <div className='flex flex-1 flex-col'>
-                <span className='w-fit transition-all' style={{ paddingLeft: `40%`, transform: 'translateX(-75px)' }}><PodVector /></span>
+                <span className='w-fit transition-all duration-1000' style={{ paddingLeft: `${progress}%`, width: `100%`, transform: 'translateX(-75px)' }}><PodVector /></span>
 
-                <Progress value={40} />
+                <Progress value={progress} className="duration-1000"/>
             </div>
             <div>
-                5m
+                100m
             </div>
             <div>
                 <Tooltip>

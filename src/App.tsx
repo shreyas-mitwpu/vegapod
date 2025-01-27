@@ -15,6 +15,7 @@ import CLI from "./app/cli/CLI"
 import Sheet from "@/components/layout/sheet/Sheet"
 import DataLog from "./profiles/DataLog"
 import KeyBoardCapture from "./components/KeyBoardCapture"
+import ThreeDProfile from "./profiles/ThreeDProfile"
 
 export default function Page() {
 
@@ -54,5 +55,7 @@ const RenderProfile = () => {
     return <CLI />
   } else if (profile === 'Data Logs') {
     return <DataLog />
+  } else if (profile === '3D View and Analysis') {
+    return <ThreeDProfile />
   }
 }

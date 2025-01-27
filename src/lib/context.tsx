@@ -138,6 +138,16 @@ export const DataProvider = ({ children }: DataProviderProps) => {
     console.log(instancePaused);
   }, [instancePaused])
 
+  useEffect(()=>{
+    if(!localStorage.getItem('controlData')){
+      localStorage.setItem('controlData', JSON.stringify({
+        break: 0,
+        lim: 0,
+        levitation: 0,
+        cooling: 0
+      }))
+    }
+  }, [])
   return (
     <DataContext.Provider
       value={{

@@ -165,18 +165,18 @@ export default useWebSocket;
 
 function isBreakApplied() {
   const LSDATA = JSON.parse(
-    localStorage.getItem("controlData") || "{break: 0}"
+    localStorage.getItem("controlData") || "{'break': 0}"
   );
   return LSDATA.break === 1 ? true : false;
 }
 
 function isLIMPowered() {
-  const LSDATA = JSON.parse(localStorage.getItem("controlData") || "{lim: 0}");
+  const LSDATA = JSON.parse(localStorage.getItem("controlData") || "{'lim': 0}");
   return LSDATA.lim === 1 ? true : false;
 }
 
 
 function isLevitationPowered() {
-  const LSDATA = JSON.parse(localStorage.getItem("controlData") || "{levitation: 0}");
+  const LSDATA = JSON.parse(localStorage.getItem("controlData") || "{'levitation': 0}");
   return LSDATA.levitation  === 1 ? true : false;
 }
