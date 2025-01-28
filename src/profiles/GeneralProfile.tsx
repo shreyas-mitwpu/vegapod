@@ -10,6 +10,8 @@ import Dashboard from "@/components/dnd/DragNDrop";
 // import { OrbitControls } from "@react-three/drei";
 import Three from '@/app/modules/modal/Three';
 
+import Board from "@/components/dnd/DnD";
+
 const General = () => {
   const components = [
     {
@@ -30,9 +32,48 @@ const General = () => {
     },
   ];
 
+  const comps = {
+    'todo': {
+      id: 'todo',
+      title: 'To Do',
+      cards: [
+        {
+          id: 'card-1',
+          content: <Modal />,
+        },
+        {
+          id: 'card-2',
+          content: <MyChart dataTypes={["desktop"]} />,
+        }
+      ]
+    },
+    'inProgress': {
+      id: 'inProgress',
+      title: 'In Progress',
+      cards: [
+        {
+          id: 'card-3',
+          content: <MyTable />,
+        }
+      ]
+    },
+    'done': {
+      id: 'done',
+      title: 'Done',
+      cards: [
+        {
+          id: 'card-4',
+          content: <MyTable />,
+        }
+      ]
+    }
+  }
+
   return (
     <>
-      <Dashboard componentArray={components} />
+      {/* <Dashboard componentArray={components} /> */}
+
+      <Board components={comps}/>
 
       <Three/>
     </>

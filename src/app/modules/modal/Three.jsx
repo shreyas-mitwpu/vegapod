@@ -2,12 +2,13 @@ import { Suspense, useRef, useState } from "react";
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls, useGLTF, PerspectiveCamera, OrthographicCamera, Stage, AccumulativeShadows, RandomizedLight, Environment, Center, PresentationControls, MeshReflectorMaterial, Float } from '@react-three/drei'
 import { Color, RectAreaLight } from "three";
-import Model from "@/app/modules/modal/Pod-model";
+import  Model from "@/app/modules/modal/Pod-model";
+
 
 
 
 function Three() {
-    // const ref = useRef()
+    const ref = useRef()
     // const { nodes, materials } = useGLTF('/untitled.gltf')
     const [tooltipCor, setTooltipCord] = useState({ x: '', y: '', visible: true })
     return (
@@ -24,19 +25,17 @@ function Three() {
 
 
 
-            <Canvas 
-            camera={{ fov: 18 }}
-            className="mx-auto rounded-xl"
-                style={{ height: '70vh', width: '60vw' }}
+            <Canvas camera={{ fov: 18 }}
+                style={{ height: '60vh', width: '50vw' }}
+                className="mx-auto rounded-xl"
                 frameloop="demand">
                 <color attach='background' args={['#101010']} />
 
                 <OrthographicCamera far={0} near={1} />
                 <Suspense fallback={'ss'}>
-                    <ambientLight intensity={0} />
+                    <ambientLight intensity={2} />
                     <ambientLight intensity={0.1} />
                     <directionalLight color="white" position={[0, 0, 5]} />
-                    <directionalLight color="white" position={[5, -5, 0]} />
                     {/* <spotLight intensity={10} angle={0.1} penumbra={1} position={[10, 15, 10]} castShadow /> */}
 
                     <Stage environment={null} >
@@ -65,7 +64,7 @@ function Three() {
 
                 </AccumulativeShadows>
 
-                <Environment preset="city" background blur={1} />
+                <Environment preset="city" background blur={1   } />
             </Canvas>
         </div>
     )
