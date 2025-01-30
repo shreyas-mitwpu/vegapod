@@ -1,11 +1,9 @@
-import WebSocketComponent from "@/components/WebSocketTest"
+import React from 'react'
 
-const Levitation = () => {
+const LevitationProfile = () => {
   return (
-    <div>
-      <WebSocketComponent/>
-    </div>
+    <div>LevitationProfile</div>
   )
 }
 
-export default Levitation
+export default LevitationProfile

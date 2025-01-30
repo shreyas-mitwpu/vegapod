@@ -7,7 +7,7 @@ const GlobalSensorTableView = ({ dataTypes, title, unit }: { dataTypes: string[]
     const { currentData } = useContext(DataContext);
 
     return (
-        <div className='border rounded-md p-2'>
+        <div className='border rounded-md p-2 bg-background'>
             {
                 title && (
                     <div className='border-b pb-2'>

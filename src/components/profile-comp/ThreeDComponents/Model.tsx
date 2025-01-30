@@ -21,6 +21,7 @@ export function Model(props: any) {
         // @ts-ignore
         geometry={nodes.Separator_2.geometry}
         material={materials.z2}
+        
       />
       <mesh
         castShadow

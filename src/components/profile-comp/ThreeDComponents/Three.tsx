@@ -24,7 +24,7 @@ function Three() {
             <Canvas
                 camera={{ fov: 18 }}
                 className="mx-auto rounded-xl"
-                style={{ height: '72vh', width: '85vw' }}
+                style={{ height: '70vh', width: '80vw' }}
                 frameloop="demand"
             // transparent
             >
