@@ -39,7 +39,7 @@ const useWebSocket = (): UseWebSocketReturn => {
 
     if (ws) return;
 
-    const newWs = new WebSocket(`ws://${appSetting.podIP}/ws`);
+    const newWs = new WebSocket(`ws://${appSetting.podIP}`);
     setWs(newWs);
     newWs.onopen = () => {
       console.log("WebSocket connection opened");
@@ -76,7 +76,7 @@ const useWebSocket = (): UseWebSocketReturn => {
           if (data.type === "latency-response") {
             const currentTime = Number(Date.now().toString());
             const latency = currentTime - Number(data.tt);
-            setLatency(latency);
+            setLatency(latency/2);
           } else if (data.type === "data") {
             data.tt = Date.now().toString();
             data.runId = localStorage.getItem("runId");

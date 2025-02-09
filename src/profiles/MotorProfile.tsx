@@ -7,27 +7,28 @@ const WebcamStream = () => {
   const [imageSrc, setImageSrc] = useState('');
   const [error, setError] = useState('');
   const [key, setKey] = useState(0); // Key for forcing remount
-  const [isConnecting, setIsConnecting] = useState(true);
+  // const [isConnecting, setIsConnecting] = useState(true);
 
   useEffect(() => {
     let wsConnection;
     let reconnectTimeout;
     
     const connectWebSocket = () => {
-      setIsConnecting(true);
+      // setIsConnecting(true);
       setError('');
       
-      wsConnection = new WebSocket(`//169.254.116.190:3030`);
+      wsConnection = new WebSocket(`//172.20.10.2:3030`);
 
       wsConnection.onmessage = (event) => {
-        console.log("As")
-        setIsConnecting(false);
+        // console.log(event.data)
+        // setIsConnecting(false);
         setImageSrc(`data:image/jpeg;base64,${event.data}`);
       };
 
       wsConnection.onerror = (error) => {
-        setIsConnecting(true);
+        // setIsConnecting(true);
         setError('Failed to connect to webcam feed');
+
         console.error('WebSocket error:', error);
         
         // Try to reconnect after 5 seconds
@@ -35,7 +36,7 @@ const WebcamStream = () => {
       };
 
       wsConnection.onclose = () => {
-        setIsConnecting(true);
+        // setIsConnecting(true);
         if (!error) {
           setError('Connection closed');
         }

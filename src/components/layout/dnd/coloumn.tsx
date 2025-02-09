@@ -3,7 +3,7 @@ import { useDroppable, } from "@dnd-kit/core";
 import { SortableContext, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import { ColumnProps } from "./types";
 import { Card } from "./card";
-export const Column: React.FC<ColumnProps> = ({ id, title, cards }) => {
+export const Column: React.FC<ColumnProps> = ({ id, cards }) => {
     const { setNodeRef } = useDroppable({
         id
     });

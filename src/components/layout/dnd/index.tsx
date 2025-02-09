@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { DndContext, closestCorners, useSensors, useSensor, PointerSensor,  DragStartEvent, DragOverEvent, DragEndEvent, } from "@dnd-kit/core";
+import { DndContext, closestCorners, useSensors, useSensor, PointerSensor,  DragOverEvent, DragEndEvent, } from "@dnd-kit/core";
 import { arrayMove } from "@dnd-kit/sortable";
 import { ColumnsState,  BoardProps } from "./types";
 
@@ -9,7 +9,7 @@ import { Column } from "./coloumn";
 const Board: React.FC<BoardProps> = ({ components }) => {
   const [columns, setColumns] = useState<ColumnsState>(components);
 
-  const [activeId, setActiveId] = useState<string | null>(null);
+  // const [activeId, setActiveId] = useState<string | null>(null);
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
@@ -29,10 +29,10 @@ const Board: React.FC<BoardProps> = ({ components }) => {
     return container;
   };
 
-  const handleDragStart = (event: DragStartEvent): void => {
-    const { active } = event;
-    setActiveId(active.id.toString());
-  };
+  // const handleDragStart = (event: DragStartEvent): void => {
+  //   const { active } = event;
+  //   setActiveId(active.id.toString());
+  // };
 
   const handleDragOver = (event: DragOverEvent): void => {
     const { active, over } = event;
@@ -99,14 +99,14 @@ const Board: React.FC<BoardProps> = ({ components }) => {
       }
     }
 
-    setActiveId(null);
+    // setActiveId(null);
   };
 
   return (
     <DndContext
       sensors={sensors}
       collisionDetection={closestCorners}
-      onDragStart={handleDragStart}
+      // onDragStart={handleDragStart}
       onDragOver={handleDragOver}
       onDragEnd={handleDragEnd}
     >
