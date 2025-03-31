@@ -1,12 +1,15 @@
 import { Button } from "@/components/ui/button";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 // import DataContext from "@/lib/context";
 import useWebSocket from "@/lib/useWebsocket3";
+import { PauseIcon, PlayIcon } from "lucide-react";
 // import { useContext } from "react";
-import { toast } from "sonner";
+// import { toast } from "sonner";
 // import useControls from "@/hooks/useControls";
 const Controls = () => {
   const { connect, disconnect } = useWebSocket();
-  // const { isConnected } = useContext(DataContext);
+  // const { instancePaused, setInstancePaused } = useContext(DataContext);
+  const {isPaused, togglePause} = useWebSocket();
   return (
     <div className="flex gap-2 items-center ml-auto">
       <div className="flex-row">
@@ -32,7 +35,29 @@ const Controls = () => {
           </Button>
         </div>
       </div>
+      <Tooltip >
+        <TooltipTrigger asChild>
+          <Button variant='ghost' size='icon' className="border" onClick={() => togglePause()}>
+            { 
+              isPaused ? (
+                <PlayIcon fill="green" stroke="green"/>
+              ) : (
+                <PauseIcon  className="text-foreground"/>
+              )
+            }
+          </Button>
 
+        </TooltipTrigger>
+        <TooltipContent side="bottom">
+          {
+            isPaused ? (
+              "Unpause Instance"
+            ) : (
+              "Pause Instance"
+            )
+          }
+        </TooltipContent>
+      </Tooltip>
 
       {/* <span className="relative flex h-6 w-6 mx-4 my-auto">
         {
@@ -46,17 +71,11 @@ const Controls = () => {
 
       </span> */}
       <Button className="" variant='destructive' onClick={() => {
-        toast("Event has been created", {
-          description: "Sunday, December 03, 2023 at 9:00 AM",
-          action: {
-            label: "Undo",
-            onClick: () => console.log("Undo"),
-          },
-        })
+        localStorage.setItem("emergencyBrake", "1");
       }}>Emergency Stop</Button>
 
 
-      
+
     </div>
   )
 }

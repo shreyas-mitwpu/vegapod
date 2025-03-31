@@ -14,6 +14,8 @@ import DataContext from "./lib/context"
 import CLI from "./app/cli/CLI"
 import Sheet from "@/components/layout/sheet/Sheet"
 import DataLog from "./profiles/DataLog"
+import KeyBoardCapture from "./components/KeyBoardCapture"
+import ThreeDProfile from "./profiles/ThreeDProfile"
 
 export default function Page() {
 
@@ -28,9 +30,11 @@ export default function Page() {
           <AppHeader />
           <div className="flex h-[calc(100vh_-_164px)] overflow-y-auto flex-col gap-4 p-4">
             <RenderProfile />
+            
           </div>
           <AppFooter />
           <Sheet />
+          <KeyBoardCapture/>
         </SidebarInset>
       </SidebarProvider>
     </>
@@ -51,5 +55,7 @@ const RenderProfile = () => {
     return <CLI />
   } else if (profile === 'Data Logs') {
     return <DataLog />
+  } else if (profile === '3D View and Analysis') {
+    return <ThreeDProfile />
   }
 }

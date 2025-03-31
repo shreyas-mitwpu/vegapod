@@ -14,19 +14,30 @@ import {
 } from "@/components/ui/sidebar";
 import DataContext from "@/lib/context";
 
-export function ProfileSwitcher({
-  profiles
-}: {
-  profiles: string[];
-}) {
+export function ProfileSwitcher({ profiles }: { profiles: string[]; }) {
   const { profile, setProfile } = React.useContext(DataContext);
-
-  
 
   const onProfileSelect = (profile: string) => {
     setProfile(profile);
   };
 
+  React.useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      // Check if Ctrl is pressed along with a number key (1-9)
+      if (e.ctrlKey && e.key >= "1" && e.key <= profiles.length.toString()) {
+        e.preventDefault();
+        const profileIndex = parseInt(e.key, 10) - 1; // Convert to zero-based index
+        onProfileSelect(profiles[profileIndex]);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    // Cleanup event listener on component unmount
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [profiles, onProfileSelect]);
   return (
     <SidebarMenu>
       <SidebarMenuItem>

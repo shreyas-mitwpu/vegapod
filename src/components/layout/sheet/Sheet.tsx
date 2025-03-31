@@ -9,7 +9,6 @@ import CLI from "../../../app/cli/CLI";
 
 const SheetProvider = () => {
   const [isOpen, setIsOpen] = useState(false);
-
   useEffect(() => {
     const handleKeyPress = (event: KeyboardEvent) => {
       // Check if the currently focused element is an input, textarea, or contenteditable
@@ -42,9 +41,8 @@ const SheetProvider = () => {
           </SheetDescription>
         </SheetHeader>
         <div className="overflow-y-auto h-[90vh]">
-        <CLI />
+          <CLI />
         </div>
-        
       </SheetContent>
     </Sheet>
   );

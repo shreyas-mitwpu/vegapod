@@ -1,16 +1,8 @@
-// import React, { useState, DragEvent } from "react";
-import Modal from "@/app/modules/modal/Modal";
-import { MyChart } from "@/app/modules/charts/MyChart";
-import MyTable from "@/app/modules/table/MyTable";
+// import MyTable from "@/app/modules/table/MyTable";
 
-import Dashboard from "@/components/dnd/DragNDrop";
-// import Dashboard from "@/components/dnd/Dnd-2";
-// import Model from "@/app/modules/modal/Pod-model";
-// import { Canvas } from "@react-three/fiber";
-// import { OrbitControls } from "@react-three/drei";
-import Three from '@/app/modules/modal/Three';
-
-import Board from "@/components/dnd/DnD";
+import Board from "@/components/layout/dnd"
+import GlobalSensorChartView from "@/components/profile-comp/GlobalSensorChartView"
+import GlobalSensorTableView from "@/components/profile-comp/GlobalSensorTableView"
 
 const General = () => {
   const components = [
@@ -70,14 +62,8 @@ const General = () => {
   }
 
   return (
-    <>
-      {/* <Dashboard componentArray={components} /> */}
+      <Board components={comps} />
+  )
+}
 
-      <Board components={comps}/>
-
-      <Three/>
-    </>
-  );
-};
-
-export default General;
+export default General

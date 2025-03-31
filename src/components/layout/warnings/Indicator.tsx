@@ -1,4 +1,5 @@
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import clsx from "clsx";
 
 /*************  ✨ Codeium Command ⭐  *************/
 /**
@@ -10,28 +11,41 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
  * @returns {React.ReactElement}
  */
 const Indicator = ({ name, status, icon }: {
-    name: string;
-    status: string;
-    icon: React.ReactNode;
+  name: string;
+  status: string;
+  icon: React.ReactNode;
 }): React.ReactElement => {
-    const bgColor = status === 'warning' ? 'yellow-500' : (status === 'error' ? 'red-500' : 'muted');
-    return (
-        <Tooltip >
-            <TooltipTrigger asChild>
-                <div className='relative'>
-                    <div
-                        className={`bg-${bgColor}  p-3 rounded-lg shadow-lg  ${status === 'warning' ? 'shadow-yellow-500/20 animate-pulse' : (status === 'error' ? 'shadow-red-500/20 animate-pulse' : '')} `}
-                    >
-                        {icon}
-                    </div>
-                    {/* <div className={`absolute w-full h-full top-0 bg-red-300`}></div> */}
-                </div>
-            </TooltipTrigger>
-            <TooltipContent side="bottom">
-                {name}
-            </TooltipContent>
-        </Tooltip>
-    )
-}
+  const bgColor = {
+    warning: "bg-orange-500",
+    error: "bg-red-500",
+    default: "bg-muted",
+  }[status];
 
-export default Indicator
+  const shadowEffect = clsx(
+    status === "warning" && "shadow-orange-500/20 animate-pulse duration-1000",
+    status === "error" && "shadow-red-500/20 animate-pulse duration-500"
+  );
+
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <div
+          className={clsx(
+            "p-3 rounded-lg shadow-lg",
+            bgColor,
+            shadowEffect
+          )}
+          role="status"
+          aria-label={`${name} (${status})`}
+        >
+          {icon}
+        </div>
+      </TooltipTrigger>
+      <TooltipContent side="bottom" className="px-3 py-2 bg-gray-900 text-white text-sm rounded-md">
+        {name} <span className="capitalize">({status})</span>
+      </TooltipContent>
+    </Tooltip>
+  );
+};
+
+export default Indicator;

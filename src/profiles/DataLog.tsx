@@ -10,10 +10,10 @@ const DataLog = () => {
   return (
     <div>
       <Tabs defaultValue="tab-1">
-        <div className='w-full flex gap-2 justify-between items-center'>
-          <h1 className="text-xl font-bold  w-full">Log Data of a run</h1>
+        <div className='w-full flex gap-2  items-center'>
+          <h1 className="text-xl  ">Log Data of a run</h1>
           <RunSelector onSelect={(e)=>setCurrRun(e)} defaultValue={currRun}/>
-          <TabsList>
+          <TabsList className='ml-auto'>
             <TabsTrigger value="tab-1">Table View</TabsTrigger>
             <TabsTrigger value="tab-2">Chart View</TabsTrigger>
           </TabsList>

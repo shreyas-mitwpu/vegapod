@@ -9,7 +9,7 @@ const chartConfig = {
         color: "#8226eb",
     }
 } satisfies ChartConfig
-const SensorChartView = ({ rawData, dataTypes, title }: { rawData: any, dataTypes: string[], title?: string }) => {
+const SensorChartView = ({ rawData, dataTypes, title, className }: { rawData: any, dataTypes: string[], title?: string, className?: string }) => {
     const [runData, setRunData] = useState([]);
 
     useEffect(() => {
@@ -22,7 +22,7 @@ const SensorChartView = ({ rawData, dataTypes, title }: { rawData: any, dataType
     }, [rawData])
 
     return (
-        <div className='border rounded-md p-2'>
+        <div className={`hover:bg-muted/50 rounded-md p-2 bg-muted/30 ${className}`}>
             {
                 title && (
                     <div className='border-b pb-2'>

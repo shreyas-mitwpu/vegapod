@@ -3,9 +3,11 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, } from "
 import { format } from "date-fns";
 import { useEffect, useState } from "react";
 const columnList = [
-  { value: "value1", label: "Value 1", },
-  { value: "value2", label: "Value 2", },
-  { value: "value3", label: "Value 3", },
+  { value: "BMS_Voltage", label: "BMS Voltage", },
+  { value: "Break_Pressure", label: "Break Pressure", },
+  { value: "Curr_Cont", label: "Current", },
+  { value: "LIM_Gap_1", label: "LIM Gap", },
+  { value: "BMS_Temp_1", label: "BMS Temp", },
   { value: "status", label: "Status", },
 ];
 

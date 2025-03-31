@@ -8,6 +8,7 @@
     "baseUrl": ".",
     "paths": {
       "@/*": ["./src/*"]
-    }
+    },
+    // "types": ["@react-three/fiber", "@react-three/drei"]
   }
 }
