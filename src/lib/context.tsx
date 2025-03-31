@@ -135,7 +135,7 @@ export const DataProvider = ({ children }: DataProviderProps) => {
   }, [profile])
 
   useEffect(()=>{
-    console.log(instancePaused);
+    // console.log(instancePaused);
   }, [instancePaused])
 
   useEffect(()=>{

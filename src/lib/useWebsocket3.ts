@@ -91,7 +91,7 @@ const useWebSocket = (): UseWebSocketReturn => {
             if (isLevitationPowered()) {
               data.Levi_Powered = 0.1;
             }
-            console.log(isPaused);
+            // console.log(isPaused);
             if (!isPaused) {
               setCurrentData(data);
               setRawData((prevData) => [...prevData, data]);

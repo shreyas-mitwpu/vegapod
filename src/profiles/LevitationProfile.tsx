@@ -1,7 +1,11 @@
+import WebSocketComponent from "@/components/WebSocketTest"
 
 const LevitationProfile = () => {
   return (
-    <div>LevitationProfile</div>
+    <div>LevitationProfile
+
+      <WebSocketComponent/>
+    </div>
   )
 }
 
