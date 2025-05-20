@@ -20,7 +20,7 @@ const comps = {
     cards: [
       {
         id: 'card-1',
-        content: <GlobalSensorChartView dataTypes={["BMS_Voltage"]} title="BMS Voltage" animationDuration={0} chartType={"monotone"} lineColor="#F1C40F" unit=' V' />,
+        content: <GlobalSensorChartView dataTypes={["br_ps1"]} title="Breaking Pressure 1" animationDuration={0} chartType={"monotone"} lineColor="#F1C40F" unit=' V' />,
       },
       {
         id: 'card-2',

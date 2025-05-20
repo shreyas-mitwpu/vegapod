@@ -3,7 +3,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, } from "
 import { format } from "date-fns";
 import { useEffect, useState } from "react";
 const columnList = [
-  { value: "BMS_Voltage", label: "BMS Voltage", },
+  { value: "br_ps1", label: "BMS Voltage", },
   { value: "Break_Pressure", label: "Break Pressure", },
   { value: "Curr_Cont", label: "Current", },
   { value: "LIM_Gap_1", label: "LIM Gap", },

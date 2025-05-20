@@ -19,7 +19,7 @@ const DataLogCharts = ({ runId }: { runId: string }) => {
     <main>
       <div className='grid grid-cols-2 gap-4'>
 
-        <SensorChartView dataTypes={["BMS_Voltage", "Break_Pressure", "Curr_Cont"]} rawData={runRawData} title='General' className='col-span-2' />
+        <SensorChartView dataTypes={["br_ps1", "Break_Pressure", "Curr_Cont"]} rawData={runRawData} title='General' className='col-span-2' />
         <SensorChartView dataTypes={["BMS_Temp_1", "BMS_Temp_2", "BMS_Temp_3"]} rawData={runRawData} title='BMS Temperature' />
         <SensorChartView dataTypes={["LIM_Gap_1", "LIM_Gap_2", "LIM_Gap_3", "LIM_Gap_4"]} rawData={runRawData} title='LIM Air Gap' />
 

@@ -1,7 +1,7 @@
 import { useState, useCallback, useContext, useRef } from "react";
 import DataContext from "./context";
 import useTerminal from "@/hooks/useTerminal";
-import useJSONServer from "@/hooks/useJsonServer";
+// import useJSONServer from "@/hooks/useJsonServer";
 
 interface UseWebSocketReturn {
   connect: () => void;
@@ -33,7 +33,7 @@ const useWebSocket = (): UseWebSocketReturn => {
   const reconnectTimeout = useRef<NodeJS.Timeout | null>(null);
   const controlData = useRef(JSON.parse(localStorage.getItem("controlData") || "{}"));
 
-  const { addRawData } = useJSONServer("http://localhost:3000");
+  // const { addRawData } = useJSONServer("http://localhost:3000");
 
   const connect = useCallback(() => {
     if (wsRef.current) return;
@@ -55,6 +55,7 @@ const useWebSocket = (): UseWebSocketReturn => {
         if (currentData !== controlData.current) {
           newWs.send(currentData || "{}");
           controlData.current = currentData;
+          console.log("Sending data:", currentData);
         }
       }, 100);
 
