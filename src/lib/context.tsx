@@ -25,6 +25,17 @@ type HeaderErrors = Record<string, ErrorDetail>;
 interface DataContextType {
   rawData: any[];
   setRawData: Dispatch<SetStateAction<any[]>>;
+  //Braking
+  rawBraking: any[];
+  setRawBraking: Dispatch<SetStateAction<any[]>>;
+  currBraking: any;
+  setCurrBraking: Dispatch<SetStateAction<any>>;
+  //Cooling
+  rawCooling: any[];
+  setRawCooling: Dispatch<SetStateAction<any[]>>;
+  currCooling: any;
+  setCurrCooling: Dispatch<SetStateAction<any>>;
+
   currentData: any;
   setCurrentData: Dispatch<SetStateAction<any>>;
   isConnected: boolean;
@@ -66,6 +77,10 @@ const DataContext = createContext<DataContextType>({} as DataContextType);
 
 export const DataProvider = ({ children }: DataProviderProps) => {
   const [rawData, setRawData] = useState<any[]>([]);
+  const [rawBraking, setRawBraking] = useState<any[]>([]);
+  const [currBraking, setCurrBraking] = useState<any>({});
+  const [rawCooling, setRawCooling] = useState<any[]>([]);
+  const [currCooling, setCurrCooling] = useState<any>({});
   const [currentData, setCurrentData] = useState<any>({});
   const [isConnected, setIsConnected] = useState<boolean>(false);
   const [ws, setWs] = useState<WebSocket | null>(null);
@@ -110,7 +125,7 @@ export const DataProvider = ({ children }: DataProviderProps) => {
   });
 
   const [appSetting, setAppSetting] = useState<AppSettingProps>({
-    podIP: "192.168.70.249:8456",
+    podIP: "localhost:8765",
     dataLogFreq: 1000,
   });
 
@@ -148,11 +163,26 @@ export const DataProvider = ({ children }: DataProviderProps) => {
       }))
     }
   }, [])
+
+  // useEffect(()=>{
+  //     console.log(currBraking);
+  // }, [currBraking])
   return (
     <DataContext.Provider
       value={{
         rawData,
         setRawData,
+        //Braking
+        rawBraking,
+        setRawBraking,
+        currBraking,
+        setCurrBraking,
+        //Cooling
+        rawCooling,
+        setRawCooling,
+        currCooling,
+        setCurrCooling,
+        
         currentData,
         setCurrentData,
         isConnected,

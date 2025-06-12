@@ -9,7 +9,7 @@ function WebSocketChat() {
 
   useEffect(() => {
     // Connect to WebSocket server
-    const websocket = new WebSocket('ws://172.20.10.3:8456');
+    const websocket = new WebSocket('ws://192.168.91.249:8456');
     
     websocket.onopen = () => {
       console.log('Connected to WebSocket server');
@@ -26,7 +26,7 @@ function WebSocketChat() {
     };
 
     websocket.onerror = (error) => {
-      console.error('AAAAAAAAAAAWebSocket error:', error);
+      console.error('WebSocket error:', error);
     };
 
     setWs(websocket);
@@ -40,7 +40,7 @@ function WebSocketChat() {
 
   const sendMessage = () => {
     if (ws && inputMessage.trim() !== '') {
-      ws.send(`${vcu}+^${inputMessage}!^`);
+      ws.send(`${vcu}+#${inputMessage}&`);
       // ws.send((vcu).toString() + '^' + inputMessage.toString() + '^');
       setMessages((prevMessages) => [...prevMessages, `You: ${vcu}+^${inputMessage}!^`]);
       setInputMessage('');
@@ -90,7 +90,7 @@ function WebSocketChat() {
         })}
       </div>
       <div style={{ display: 'flex', gap: '10px' }}>
-        <Select defaultValue='A' onValueChange={setVcu}>
+        <Select defaultValue='B' onValueChange={setVcu}>
           <SelectTrigger>
             <SelectValue placeholder="Select a VCU" defaultValue="B" />
           </SelectTrigger>

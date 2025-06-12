@@ -1,6 +1,8 @@
 import { Table, TableBody, TableCell,  TableHead, TableHeader, TableRow, } from "@/components/ui/table"
 import DataContext from "@/lib/context";
 import { useContext } from "react";
+import SensorTableRow from "../TableRow";
+import SensorValue from "../TableRow";
 
 
 const GlobalSensorTableView = ({ dataTypes, title, unit }: { dataTypes: string[], title?: string, unit?: string }) => {
@@ -33,6 +35,7 @@ const GlobalSensorTableView = ({ dataTypes, title, unit }: { dataTypes: string[]
                     ))}
                 </TableBody>
             </Table>
+            {/* <SensorValue sensor_path="test.test" /> */}
         </div>
     )
 }

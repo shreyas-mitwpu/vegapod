@@ -70,7 +70,7 @@ const SidebarControl = () => {
                         aria-label="Flip Horizontal"
                         onClick={handleApplyBreak}
                     >
-                        Apply Break
+                        Apply Brake
                     </Button>
                     <Button
                         className="w-1/2"
@@ -78,11 +78,11 @@ const SidebarControl = () => {
                         onClick={handleReleaseBreak}
                         variant='secondary'
                     >
-                        Release Break
+                        Release Brake
                     </Button>
                 </div>
                 <div className="flex items-center justify-between space-x-2 my-2 mt-4">
-                    <Label htmlFor="airplane-mode">Breaking Analysis</Label>
+                    <Label htmlFor="airplane-mode">Braking Analysis</Label>
                     <Switch id="airplane-mode" checked={podContData.breakAnalysis} onCheckedChange={(e) => setPodContData((prev: any) => ({ ...prev, breakAnalysis: e }))} />
                 </div>
             </div>
@@ -161,7 +161,7 @@ const SidebarControl = () => {
                 <span className='font-bold text-green-700 bg-muted px-2 text-sm rounded-sm'>Ok</span>
             </div>
             <div className="flex items-center justify-between space-x-2 my-2">
-                <Label htmlFor="airplane-mode">Breaking VCU</Label>
+                <Label htmlFor="airplane-mode">Braking VCU</Label>
                 <span className='font-bold text-green-700 bg-muted px-2 text-sm rounded-sm'>Ok</span>
             </div>
             <div className="flex items-center justify-between space-x-2 my-2">
